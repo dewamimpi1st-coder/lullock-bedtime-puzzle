@@ -387,6 +387,10 @@ function update(dt, t) {
     state.elapsed += dt;
     // The piece turns at a gentle pace, on its own, all session long.
     piece.angle += dt * 0.07;
+    // Keep the piece's target inside the window: keyboard nudges and fast
+    // drags can otherwise push it off-screen, where it cannot be reached.
+    piece.tx = Math.max(50, Math.min(W - 50, piece.tx));
+    piece.ty = Math.max(50, Math.min(H - 50, piece.ty));
     // Ease toward the pointer when dragged.
     piece.x += (piece.tx - piece.x) * 0.14;
     piece.y += (piece.ty - piece.y) * 0.14;
@@ -435,6 +439,8 @@ function update(dt, t) {
   } else if (state.phase === 'breathing') {
     state.breathT += dt;
     state.breathCycle = Math.min(1, state.breathT / BREATH_HALF);
+    // The night keeps deepening through the breathing cue, to its darkest.
+    state.progress += (1 - state.progress) * Math.min(1, dt * 0.4);
     if (state.breathCycle >= 1) {
       state.breathT = 0;
       state.breathCycle = 0;
@@ -553,6 +559,9 @@ againBtn.addEventListener('click', () => {
   state.elapsed = 0;
   state.progress = 0;
   state.snapGlow = 0;
+  state.breathsDone = 0;
+  state.breathIn = true;
+  state.breathCycle = 0;
   piece.angle = 0.9;
   layout();
 });
