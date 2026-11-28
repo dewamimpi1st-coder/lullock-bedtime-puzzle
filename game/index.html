@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — the bedtime puzzle that dims you to sleep</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="title" class="overlay">
+  <h1>Lullock</h1>
+  <p class="sub">the bedtime puzzle that dims you to sleep</p>
+  <p class="hint">One slow moon. Drag it home into its place in the sky.<br>
+  As it nears, the night dims and the sound quiets.<br>
+  No score. No timer. No hurry.</p>
+  <button id="beginBtn" type="button">Begin the wind-down</button>
+  <p class="note">Sound on, if you like &mdash; it fades as you play.</p>
+</div>
+
+<div id="end" class="overlay hidden">
+  <h1>Goodnight.</h1>
+  <p class="sub">The moon is home. Sleep well.</p>
+  <button id="againBtn" type="button">Play again</button>
+</div>
+
+<button id="soundBtn" type="button" aria-label="Toggle sound">Sound: on</button>
+
+<script src="game.js"></script>
+</body>
+</html>

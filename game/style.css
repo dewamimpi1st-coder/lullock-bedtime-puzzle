@@ -1,0 +1,99 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #070a1c;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #e8e4d8;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+#game.dragging { cursor: grabbing; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.overlay h1 {
+  margin: 0 0 8px;
+  font-size: clamp(44px, 8vw, 84px);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: #f5d67b;
+  text-shadow: 0 0 34px rgba(245, 214, 123, 0.45);
+}
+
+.overlay .sub {
+  margin: 0 0 22px;
+  font-size: clamp(15px, 2.4vw, 21px);
+  font-style: italic;
+  color: #cfd4ee;
+}
+
+.overlay .hint {
+  margin: 0 0 30px;
+  font-size: clamp(14px, 2vw, 17px);
+  line-height: 1.7;
+  color: #b9bedd;
+}
+
+.overlay .note {
+  margin: 18px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  color: #8f96bb;
+}
+
+.overlay button {
+  pointer-events: auto;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  color: #1a1430;
+  background: #f5d67b;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 34px;
+  cursor: pointer;
+  box-shadow: 0 0 26px rgba(245, 214, 123, 0.35);
+}
+
+.overlay button:hover { background: #ffe9a8; }
+
+.hidden { display: none; }
+
+#soundBtn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 13px;
+  color: #cfd4ee;
+  background: rgba(20, 26, 54, 0.55);
+  border: 1px solid rgba(207, 212, 238, 0.35);
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
